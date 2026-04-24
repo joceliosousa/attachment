@@ -1,0 +1,188 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "br.fiori.attachment",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.17.4",
+      "toolsId": "92300a2c-bada-4794-9fd5-41c27e611e2b"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsb_ui_demo_currency_o4/srvd/sap/zsd_dpcurrency/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "br.fiori.attachment.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "CurrencyList",
+          "target": "CurrencyList"
+        },
+        {
+          "pattern": "Currency({key}):?query:",
+          "name": "CurrencyObjectPage",
+          "target": "CurrencyObjectPage"
+        },
+        {
+          "pattern": "Currency({key})/_Country({key2}):?query:",
+          "name": "CountryObjectPage",
+          "target": "CountryObjectPage"
+        }
+      ],
+      "targets": {
+        "CurrencyList": {
+          "type": "Component",
+          "id": "CurrencyList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Currency",
+              "variantManagement": "Page",
+              "navigation": {
+                "Currency": {
+                  "detail": {
+                    "route": "CurrencyObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CurrencyObjectPage": {
+          "type": "Component",
+          "id": "CurrencyObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Currency",
+              "navigation": {
+                "_Country": {
+                  "detail": {
+                    "route": "CountryObjectPage"
+                  }
+                }
+              },
+              "content": {
+                "body": {
+                  "sections": {
+                    "CustomDocumentation": {
+                      "template": "br.fiori.attachment.ext.fragment.CustomDocumentation",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "idDocumentation"
+                      },
+                      "title": "{i18n>customdocumentation}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "CountryObjectPage": {
+          "type": "Component",
+          "id": "CountryObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Currency/_Country"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
