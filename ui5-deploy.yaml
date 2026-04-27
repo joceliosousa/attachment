@@ -20,6 +20,6 @@ builder:
           name: ZUI5_DMSATACH
           description: Attachment Fiori App
           package: ZDP_ATTACHMENT
-          transport: "S4HK908982"
+          transport: S4HK908982
         exclude:
           - /test/
